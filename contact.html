@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Placeholder contact form.">
+    <title>[Company Name] | Contact</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Serif:wght@600;700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="config.js" defer></script>
+    <script src="shared.js" defer></script>
+    <script src="forms.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="utility-bar">
+      <div class="shell utility-inner">
+        <p>[Delivery Message]</p>
+        <a href="services.html">[Support Message]</a>
+      </div>
+    </div>
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="wordmark" href="index.html">[Company Name]</a>
+        <nav class="nav" aria-label="Primary navigation">
+          <a href="prebuilt.html">Prebuilt PCs</a>
+          <a href="second-hand.html">Second-hand</a>
+          <a href="custom-request.html">Custom requests</a>
+          <a href="services.html">Services</a>
+          <a href="contact.html" aria-current="page">Support</a>
+        </nav>
+        <div class="header-actions">
+          <div class="account-actions">
+            <button class="account-button" id="sign-in-button" type="button">Sign in</button>
+            <button class="account-button" id="sign-up-button" type="button">Create account</button>
+            <button class="account-button" id="sign-out-button" type="button" hidden>Sign out</button>
+          </div>
+          <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">Dark mode</button>
+        </div>
+      </div>
+      <p class="shell account-status" id="account-status" role="status" aria-live="polite">Accounts demo</p>
+    </header>
+    <main id="main-content">
+<section class="section shell" id="contact" aria-labelledby="contact-title">
+        <div class="contact-panel">
+          <div class="contact-copy">
+            <h2 id="contact-title">Contact</h2>
+            <p>[Contact Introduction]</p>
+            <p>[Email Address]</p>
+            <p>[Location or Service Area]</p>
+          </div>
+          <form class="inquiry-form" action="https://send.pageclip.co/YOUR_KEY/YOUR_FORM_NAME" method="post">
+            <input type="text" name="name" placeholder="Your name" aria-label="Your name" autocomplete="name" required>
+            <input type="email" name="email" placeholder="Email address" aria-label="Email address" autocomplete="email" required>
+            <input type="text" name="product" placeholder="PC model or product" aria-label="PC model or product">
+            <textarea name="message" placeholder="Your message" aria-label="Your message" rows="5" required></textarea>
+            <button class="button button-primary" type="submit">Send inquiry</button>
+            <p class="form-note">Placeholder form. Connect Pageclip before launch.</p>
+            <p class="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer shell">
+      <p>&copy; [Year] [Company Name]</p>
+      <p><a href="admin.html">Admin</a> · [Footer Note]</p>
+    </footer>
+  </body>
+</html>

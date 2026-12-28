@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Placeholder second-hand PC listings.">
+    <title>[Company Name] | Second-hand PCs</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Serif:wght@600;700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="config.js" defer></script>
+    <script src="shared.js" defer></script>
+    <script src="script.js" defer></script>
+    <script src="listings.js" defer></script>
+  </head>
+  <body data-list-category="second-hand">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="utility-bar">
+      <div class="shell utility-inner">
+        <p>[Delivery Message]</p>
+        <a href="services.html">[Support Message]</a>
+      </div>
+    </div>
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="wordmark" href="index.html">[Company Name]</a>
+        <nav class="nav" aria-label="Primary navigation">
+          <a href="prebuilt.html">Prebuilt PCs</a>
+          <a href="second-hand.html" aria-current="page">Second-hand</a>
+          <a href="custom-request.html">Custom requests</a>
+          <a href="services.html">Services</a>
+          <a href="contact.html">Support</a>
+        </nav>
+        <div class="header-actions">
+          <div class="account-actions">
+            <button class="account-button" id="sign-in-button" type="button">Sign in</button>
+            <button class="account-button" id="sign-up-button" type="button">Create account</button>
+            <button class="account-button" id="sign-out-button" type="button" hidden>Sign out</button>
+          </div>
+          <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">Dark mode</button>
+          <button class="cart-toggle" type="button" aria-label="Open cart, 0 items" aria-haspopup="dialog">
+            Cart <span class="cart-count">0</span>
+          </button>
+        </div>
+      </div>
+      <p class="shell account-status" id="account-status" role="status" aria-live="polite">Accounts demo</p>
+    </header>
+    <main id="main-content">
+<section class="section shell" id="second-hand" aria-labelledby="second-hand-title">
+        <div class="section-heading">
+          <div>
+            <h2 id="second-hand-title">Second-hand PCs</h2>
+            <p>[Second-hand Introduction]</p>
+          </div>
+          <p class="product-count" id="product-count">3 products</p>
+        </div>
+        <div class="product-grid">
+          <article class="product-card used-card">
+            <div class="image-placeholder" role="img" aria-label="Product image placeholder">[Image]</div>
+            <div class="product-meta">
+              <span>[Rating]</span>
+            </div>
+            <h3>[Used PC Model One]</h3>
+            <p class="product-description">[Used PC Description]</p>
+            <div class="product-purchase">
+              <p class="product-price">[Used Price]</p>
+              <button class="button button-primary add-to-cart" type="button" data-product="[Used PC Model One]" data-price="[Used Price]">Add to cart</button>
+            </div>
+          </article>
+          <article class="product-card used-card">
+            <div class="image-placeholder" role="img" aria-label="Product image placeholder">[Image]</div>
+            <div class="product-meta">
+              <span>[Rating]</span>
+            </div>
+            <h3>[Used PC Model Two]</h3>
+            <p class="product-description">[Used PC Description]</p>
+            <div class="product-purchase">
+              <p class="product-price">[Used Price]</p>
+              <button class="button button-primary add-to-cart" type="button" data-product="[Used PC Model Two]" data-price="[Used Price]">Add to cart</button>
+            </div>
+          </article>
+          <article class="product-card used-card">
+            <div class="image-placeholder" role="img" aria-label="Product image placeholder">[Image]</div>
+            <div class="product-meta">
+              <span>[Rating]</span>
+            </div>
+            <h3>[Used PC Model Three]</h3>
+            <p class="product-description">[Used PC Description]</p>
+            <div class="product-purchase">
+              <p class="product-price">[Used Price]</p>
+              <button class="button button-primary add-to-cart" type="button" data-product="[Used PC Model Three]" data-price="[Used Price]">Add to cart</button>
+            </div>
+          </article>
+        </div>
+        <p class="no-results" id="no-results" hidden>No PCs available.</p>
+      </section>
+    </main>
+    <footer class="site-footer shell">
+      <p>&copy; [Year] [Company Name]</p>
+      <p><a href="admin.html">Admin</a> · [Footer Note]</p>
+    </footer>
+    <dialog class="cart-dialog" id="cart-dialog" aria-labelledby="cart-title">
+      <div class="cart-header">
+        <h2 id="cart-title">Your cart</h2>
+        <button class="cart-close" type="button" aria-label="Close cart">Close</button>
+      </div>
+      <div class="cart-body">
+        <p class="cart-empty" id="cart-empty">Your cart is empty.</p>
+        <ul class="cart-items" id="cart-items"></ul>
+      </div>
+      <div class="cart-footer">
+        <p class="cart-total">[Total]</p>
+        <button class="button button-primary" id="checkout-button" type="button">Pay with Stripe</button>
+        <p class="cart-note" id="cart-note" role="status" aria-live="polite">Stripe Payment Link required. Cart contents are not sent to Stripe.</p>
+      </div>
+    </dialog>
+  </body>
+</html>
