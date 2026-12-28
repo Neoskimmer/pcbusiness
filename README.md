@@ -40,6 +40,7 @@ Offer eligibility and terms are controlled by each provider.
 - Replace every bracketed placeholder with your own content.
 - Edit the neutral theme variables and the single indigo accent color in `styles.css`.
 - The second-hand and custom-request sections use placeholder listing and request details.
+- Product cards include a blank image placeholder; use an internet-hosted image when adding photos.
 - The interface uses IBM Plex Sans for body text and IBM Plex Serif for headings, text-only product cards, a light/dark toggle, and no image assets or gradients.
 - The inquiry form uses placeholders instead of visible form labels.
 - Replace the Stripe Payment Link and Clerk publishable key placeholders before launch.
