@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="A placeholder storefront for prebuilt PC listings.">
-    <title>[Company Name] | Prebuilt PCs</title>
+    <meta name="description" content="A placeholder storefront for prebuilt PCs.">
+    <title>[Company Name] | Prebuilt PC Store</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -13,91 +13,206 @@
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="utility-bar">
+      <div class="shell utility-inner">
+        <p>[Delivery Message]</p>
+        <a href="#services">[Support Message]</a>
+      </div>
+    </div>
     <header class="site-header">
       <div class="shell header-inner">
         <a class="wordmark" href="#">[Company Name]</a>
         <nav class="nav" aria-label="Primary navigation">
-          <a href="#listings">Listings</a>
-          <a href="#process">Process</a>
-          <a href="#contact">Contact</a>
+          <a href="#shop">Prebuilt PCs</a>
+          <a href="#services">Services</a>
+          <a href="#contact">Support</a>
         </nav>
-        <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">Dark mode</button>
+        <div class="header-actions">
+          <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">Dark mode</button>
+          <button class="cart-toggle" type="button" aria-label="Open cart, 0 items" aria-haspopup="dialog">
+            Cart <span class="cart-count">0</span>
+          </button>
+        </div>
       </div>
+      <nav class="shell category-bar" aria-label="Product categories">
+        <a href="#shop" data-category-link="all">All prebuilt PCs</a>
+        <a href="#shop" data-category-link="category-one">[Category One]</a>
+        <a href="#shop" data-category-link="category-two">[Category Two]</a>
+        <a href="#shop" data-category-link="category-three">[Category Three]</a>
+      </nav>
     </header>
 
     <main id="main-content">
       <section class="hero shell" aria-labelledby="hero-title">
-        <h1 id="hero-title">Prebuilt PCs for [Use Case].</h1>
-        <p class="hero-copy">[Company Name] is a placeholder for your store story. Replace this text with your own message about service, support, and delivery.</p>
+        <div>
+          <h1 id="hero-title">Prebuilt PCs, [Store Promise].</h1>
+          <p class="hero-copy">[Store Introduction] Replace this text with your own message about selection, support, and delivery.</p>
+        </div>
         <div class="hero-actions">
-          <a class="button button-primary" href="#listings">Browse listings</a>
-          <a class="button button-secondary" href="#contact">Ask a question</a>
+          <a class="button button-primary" href="#shop">Shop prebuilt PCs</a>
+          <a class="button button-secondary" href="#services">Delivery and support</a>
         </div>
       </section>
 
-      <section class="section shell" id="listings" aria-labelledby="listings-title">
+      <section class="shop-section shell" id="shop" aria-labelledby="shop-title">
         <div class="section-heading">
-          <h2 id="listings-title">Featured listings</h2>
-          <p>[Listing introduction]</p>
+          <div>
+            <h2 id="shop-title">Shop prebuilt PCs</h2>
+            <p>[Shop Introduction]</p>
+          </div>
+          <p class="product-count" id="product-count" role="status">6 products</p>
         </div>
-        <div class="listing-grid">
-          <article class="listing-card">
+        <div class="shop-toolbar">
+          <input class="product-search" type="search" placeholder="Search prebuilt PCs" aria-label="Search prebuilt PCs">
+          <div class="filter-group" aria-label="Filter products">
+            <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">All</button>
+            <button class="filter-button" type="button" data-filter="category-one" aria-pressed="false">[Category One]</button>
+            <button class="filter-button" type="button" data-filter="category-two" aria-pressed="false">[Category Two]</button>
+            <button class="filter-button" type="button" data-filter="category-three" aria-pressed="false">[Category Three]</button>
+          </div>
+        </div>
+        <div class="product-grid">
+          <article class="product-card" data-category="category-one">
+            <div class="product-meta">
+              <span>[Category]</span>
+              <span class="stock-status">[Stock Status]</span>
+            </div>
             <h3>[PC Model One]</h3>
-            <p>[Short listing description]</p>
-            <p class="listing-price">[Price]</p>
-            <a class="text-link" href="#contact">Inquire about this listing</a>
+            <p class="product-description">[Short product description]</p>
+            <ul class="product-specs" aria-label="Placeholder specifications">
+              <li>[Specification One]</li>
+              <li>[Specification Two]</li>
+              <li>[Specification Three]</li>
+            </ul>
+            <div class="product-purchase">
+              <p class="product-price">[Price]</p>
+              <button class="button button-primary add-to-cart" type="button" data-product="[PC Model One]" data-price="[Price]">Add to cart</button>
+            </div>
           </article>
-          <article class="listing-card">
+          <article class="product-card" data-category="category-two">
+            <div class="product-meta">
+              <span>[Category]</span>
+              <span class="stock-status">[Stock Status]</span>
+            </div>
             <h3>[PC Model Two]</h3>
-            <p>[Short listing description]</p>
-            <p class="listing-price">[Price]</p>
-            <a class="text-link" href="#contact">Inquire about this listing</a>
+            <p class="product-description">[Short product description]</p>
+            <ul class="product-specs" aria-label="Placeholder specifications">
+              <li>[Specification One]</li>
+              <li>[Specification Two]</li>
+              <li>[Specification Three]</li>
+            </ul>
+            <div class="product-purchase">
+              <p class="product-price">[Price]</p>
+              <button class="button button-primary add-to-cart" type="button" data-product="[PC Model Two]" data-price="[Price]">Add to cart</button>
+            </div>
           </article>
-          <article class="listing-card">
+          <article class="product-card" data-category="category-three">
+            <div class="product-meta">
+              <span>[Category]</span>
+              <span class="stock-status">[Stock Status]</span>
+            </div>
             <h3>[PC Model Three]</h3>
-            <p>[Short listing description]</p>
-            <p class="listing-price">[Price]</p>
-            <a class="text-link" href="#contact">Inquire about this listing</a>
+            <p class="product-description">[Short product description]</p>
+            <ul class="product-specs" aria-label="Placeholder specifications">
+              <li>[Specification One]</li>
+              <li>[Specification Two]</li>
+              <li>[Specification Three]</li>
+            </ul>
+            <div class="product-purchase">
+              <p class="product-price">[Price]</p>
+              <button class="button button-primary add-to-cart" type="button" data-product="[PC Model Three]" data-price="[Price]">Add to cart</button>
+            </div>
+          </article>
+          <article class="product-card" data-category="category-one">
+            <div class="product-meta">
+              <span>[Category]</span>
+              <span class="stock-status">[Stock Status]</span>
+            </div>
+            <h3>[PC Model Four]</h3>
+            <p class="product-description">[Short product description]</p>
+            <ul class="product-specs" aria-label="Placeholder specifications">
+              <li>[Specification One]</li>
+              <li>[Specification Two]</li>
+              <li>[Specification Three]</li>
+            </ul>
+            <div class="product-purchase">
+              <p class="product-price">[Price]</p>
+              <button class="button button-primary add-to-cart" type="button" data-product="[PC Model Four]" data-price="[Price]">Add to cart</button>
+            </div>
+          </article>
+          <article class="product-card" data-category="category-two">
+            <div class="product-meta">
+              <span>[Category]</span>
+              <span class="stock-status">[Stock Status]</span>
+            </div>
+            <h3>[PC Model Five]</h3>
+            <p class="product-description">[Short product description]</p>
+            <ul class="product-specs" aria-label="Placeholder specifications">
+              <li>[Specification One]</li>
+              <li>[Specification Two]</li>
+              <li>[Specification Three]</li>
+            </ul>
+            <div class="product-purchase">
+              <p class="product-price">[Price]</p>
+              <button class="button button-primary add-to-cart" type="button" data-product="[PC Model Five]" data-price="[Price]">Add to cart</button>
+            </div>
+          </article>
+          <article class="product-card" data-category="category-three">
+            <div class="product-meta">
+              <span>[Category]</span>
+              <span class="stock-status">[Stock Status]</span>
+            </div>
+            <h3>[PC Model Six]</h3>
+            <p class="product-description">[Short product description]</p>
+            <ul class="product-specs" aria-label="Placeholder specifications">
+              <li>[Specification One]</li>
+              <li>[Specification Two]</li>
+              <li>[Specification Three]</li>
+            </ul>
+            <div class="product-purchase">
+              <p class="product-price">[Price]</p>
+              <button class="button button-primary add-to-cart" type="button" data-product="[PC Model Six]" data-price="[Price]">Add to cart</button>
+            </div>
           </article>
         </div>
+        <p class="no-results" id="no-results" hidden>No PCs match your search.</p>
       </section>
 
-      <section class="section shell" id="process" aria-labelledby="process-title">
+      <section class="section shell" id="services" aria-labelledby="services-title">
         <div class="section-heading">
-          <h2 id="process-title">How it works</h2>
-          <p>[Process introduction]</p>
+          <div>
+            <h2 id="services-title">Shopping with [Company Name]</h2>
+            <p>[Service Introduction]</p>
+          </div>
         </div>
-        <ol class="step-grid">
-          <li>
-            <span class="step-number">01</span>
-            <h3>[Step One]</h3>
-            <p>[Step description]</p>
-          </li>
-          <li>
-            <span class="step-number">02</span>
-            <h3>[Step Two]</h3>
-            <p>[Step description]</p>
-          </li>
-          <li>
-            <span class="step-number">03</span>
-            <h3>[Step Three]</h3>
-            <p>[Step description]</p>
-          </li>
-        </ol>
+        <div class="service-grid">
+          <article>
+            <h3>[Delivery]</h3>
+            <p>[Delivery Description]</p>
+          </article>
+          <article>
+            <h3>[Warranty]</h3>
+            <p>[Warranty Description]</p>
+          </article>
+          <article>
+            <h3>[Support]</h3>
+            <p>[Support Description]</p>
+          </article>
+        </div>
       </section>
 
       <section class="section shell" id="contact" aria-labelledby="contact-title">
         <div class="contact-panel">
           <div class="contact-copy">
             <h2 id="contact-title">Contact</h2>
-            <p>[Contact introduction]</p>
+            <p>[Contact Introduction]</p>
             <p>[Email Address]</p>
-            <p>[Location or service area]</p>
+            <p>[Location or Service Area]</p>
           </div>
           <form class="inquiry-form" action="https://send.pageclip.co/YOUR_KEY/YOUR_FORM_NAME" method="post">
             <input type="text" name="name" placeholder="Your name" aria-label="Your name" autocomplete="name" required>
             <input type="email" name="email" placeholder="Email address" aria-label="Email address" autocomplete="email" required>
-            <input type="text" name="listing" placeholder="PC model or listing" aria-label="PC model or listing">
+            <input type="text" name="product" placeholder="PC model or product" aria-label="PC model or product">
             <textarea name="message" placeholder="Your message" aria-label="Your message" rows="5" required></textarea>
             <button class="button button-primary" type="submit">Send inquiry</button>
             <p class="form-note">Placeholder form. Connect Pageclip before launch.</p>
@@ -109,7 +224,23 @@
 
     <footer class="site-footer shell">
       <p>&copy; [Year] [Company Name]</p>
-      <p>[Footer note]</p>
+      <p>[Footer Note]</p>
     </footer>
+
+    <dialog class="cart-dialog" id="cart-dialog" aria-labelledby="cart-title">
+      <div class="cart-header">
+        <h2 id="cart-title">Your cart</h2>
+        <button class="cart-close" type="button" aria-label="Close cart">Close</button>
+      </div>
+      <div class="cart-body">
+        <p class="cart-empty" id="cart-empty">Your cart is empty.</p>
+        <ul class="cart-items" id="cart-items"></ul>
+      </div>
+      <div class="cart-footer">
+        <p class="cart-total">[Total]</p>
+        <button class="button button-primary" id="checkout-button" type="button">Checkout</button>
+        <p class="cart-note" id="cart-note" role="status" aria-live="polite">Demo cart. Checkout is not connected.</p>
+      </div>
+    </dialog>
   </body>
 </html>

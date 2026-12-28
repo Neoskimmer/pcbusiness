@@ -1,6 +1,6 @@
 # [Company Name]
 
-A static, text-only storefront placeholder for prebuilt PC listings. All company details, listing names, descriptions, prices, and contact details are intentionally bracketed placeholders.
+A static, text-only storefront placeholder for prebuilt PCs. The shopping structure is inspired by mainstream PC retailers, with category navigation, search, filters, product cards, stock and price areas, and a demo cart. All company details, product names, categories, descriptions, specifications, prices, stock statuses, and contact details are intentionally bracketed placeholders.
 
 ## Local preview
 
@@ -11,6 +11,13 @@ python3 -m http.server 8000
 ```
 
 Then open `http://localhost:8000`.
+
+## Storefront behavior
+
+- Search and category filters update the product grid.
+- Add to cart updates the cart count and demo cart dialog.
+- Checkout is intentionally a placeholder and does not process payments.
+- The light/dark toggle saves the selected theme in the browser.
 
 ## Student Developer Pack integrations
 
@@ -26,5 +33,6 @@ Offer eligibility and terms are controlled by each provider.
 
 - Replace every bracketed placeholder with your own content.
 - Edit the neutral theme variables and the single accent color in `styles.css`.
-- The interface uses Inter, text-only listings, a light/dark toggle, and no image assets or gradients.
+- The interface uses Inter, text-only product cards, a light/dark toggle, and no image assets or gradients.
 - The inquiry form uses placeholders instead of visible form labels.
+- Connect a payment provider before enabling real checkout.
