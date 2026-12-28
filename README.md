@@ -1,6 +1,6 @@
 # [Company Name]
 
-A static, text-only storefront placeholder for prebuilt PCs. The shopping structure is inspired by mainstream PC retailers, with category navigation, search, filters, product cards, stock and price areas, and a demo cart. All company details, product names, categories, descriptions, specifications, prices, stock statuses, and contact details are intentionally bracketed placeholders.
+A static, text-only storefront placeholder for prebuilt and second-hand PCs. The shopping structure is inspired by mainstream PC retailers, with category navigation, search, filters, product cards, stock and price areas, and a demo cart. All company details, product names, categories, descriptions, specifications, prices, stock statuses, and contact details are intentionally bracketed placeholders.
 
 ## Local preview
 
@@ -38,7 +38,8 @@ Offer eligibility and terms are controlled by each provider.
 ## Customization
 
 - Replace every bracketed placeholder with your own content.
-- Edit the neutral theme variables and the single accent color in `styles.css`.
+- Edit the neutral theme variables and the single orange accent color in `styles.css`.
+- The second-hand section uses placeholder condition, price, and listing details.
 - The interface uses IBM Plex Sans for body text and IBM Plex Serif for headings, text-only product cards, a light/dark toggle, and no image assets or gradients.
 - The inquiry form uses placeholders instead of visible form labels.
 - Replace the Stripe Payment Link and Clerk publishable key placeholders before launch.

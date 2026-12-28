@@ -45,7 +45,7 @@ themeToggle.addEventListener('click', () => {
   saveTheme(nextTheme);
 });
 
-const productCards = Array.from(document.querySelectorAll('.product-card'));
+const productCards = Array.from(document.querySelectorAll('#shop .product-card'));
 const productSearch = document.querySelector('.product-search');
 const filterButtons = Array.from(document.querySelectorAll('.filter-button'));
 const productCount = document.querySelector('#product-count');
