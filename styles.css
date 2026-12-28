@@ -9,6 +9,8 @@
   --accent: #6366f1;
   --accent-contrast: #ffffff;
   --shadow: 0 12px 30px rgba(29, 29, 27, 0.06);
+  --font-body: "IBM Plex Sans", sans-serif;
+  --font-heading: "IBM Plex Serif", serif;
 }
 
 :root[data-theme="dark"] {
@@ -38,9 +40,16 @@ body {
   margin: 0;
   background: var(--background);
   color: var(--text);
-  font-family: "Inter", sans-serif;
+  font-family: var(--font-body);
   line-height: 1.6;
   transition: background-color 160ms ease, color 160ms ease;
+}
+
+h1,
+h2,
+h3,
+.wordmark {
+  font-family: var(--font-heading);
 }
 
 a {
