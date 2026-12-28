@@ -16,8 +16,14 @@ Then open `http://localhost:8000`.
 
 - Search and category filters update the product grid.
 - Add to cart updates the cart count and demo cart dialog.
-- Checkout is intentionally a placeholder and does not process payments.
+- Pay with Stripe redirects to a configured Stripe Payment Link; until then, checkout remains in demo mode.
 - The light/dark toggle saves the selected theme in the browser.
+
+## Payments and accounts
+
+- **Stripe:** create a Payment Link in the Stripe Dashboard and replace `stripePaymentLink` in `script.js`. The button redirects to Stripe-hosted checkout. Payment Links do not send the demo cart contents; cart-aware Checkout requires a backend.
+- **Clerk:** create a Clerk application and replace `clerkPublishableKey` in `script.js` with its publishable key. The sign-in, sign-up, and sign-out controls then use Clerk.js.
+- Never add Stripe secret keys or Clerk secret keys to this static site. They belong in a backend or secrets manager.
 
 ## Student Developer Pack integrations
 
@@ -35,4 +41,4 @@ Offer eligibility and terms are controlled by each provider.
 - Edit the neutral theme variables and the single accent color in `styles.css`.
 - The interface uses Inter, text-only product cards, a light/dark toggle, and no image assets or gradients.
 - The inquiry form uses placeholders instead of visible form labels.
-- Connect a payment provider before enabling real checkout.
+- Replace the Stripe Payment Link and Clerk publishable key placeholders before launch.

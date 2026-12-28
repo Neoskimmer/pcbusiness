@@ -28,6 +28,12 @@
           <a href="#contact">Support</a>
         </nav>
         <div class="header-actions">
+          <div class="account-actions">
+            <button class="account-button" id="sign-in-button" type="button">Sign in</button>
+            <button class="account-button" id="sign-up-button" type="button">Create account</button>
+            <button class="account-button" id="sign-out-button" type="button" hidden>Sign out</button>
+            <span class="account-status" id="account-status" role="status" aria-live="polite">Accounts demo</span>
+          </div>
           <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">Dark mode</button>
           <button class="cart-toggle" type="button" aria-label="Open cart, 0 items" aria-haspopup="dialog">
             Cart <span class="cart-count">0</span>
@@ -238,8 +244,8 @@
       </div>
       <div class="cart-footer">
         <p class="cart-total">[Total]</p>
-        <button class="button button-primary" id="checkout-button" type="button">Checkout</button>
-        <p class="cart-note" id="cart-note" role="status" aria-live="polite">Demo cart. Checkout is not connected.</p>
+        <button class="button button-primary" id="checkout-button" type="button">Pay with Stripe</button>
+        <p class="cart-note" id="cart-note" role="status" aria-live="polite">Stripe Payment Link required. Cart contents are not sent to Stripe.</p>
       </div>
     </dialog>
   </body>

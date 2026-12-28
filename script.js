@@ -1,6 +1,8 @@
 const root = document.documentElement;
 const themeToggle = document.querySelector('.theme-toggle');
 const themeKey = 'pcbusiness-theme';
+const stripePaymentLink = 'https://buy.stripe.com/YOUR_PAYMENT_LINK';
+const clerkPublishableKey = 'YOUR_CLERK_PUBLISHABLE_KEY';
 
 const readTheme = () => {
   try {
@@ -169,8 +171,107 @@ cartDialog.addEventListener('click', (event) => {
 });
 
 checkoutButton.addEventListener('click', () => {
-  cartNote.textContent = 'Checkout is a placeholder. Connect your payment provider before launch.';
+  const isConfigured = stripePaymentLink.startsWith('https://buy.stripe.com/') && !stripePaymentLink.includes('YOUR_PAYMENT_LINK');
+  if (!isConfigured) {
+    cartNote.textContent = 'Stripe demo. Add your Payment Link URL in script.js.';
+    return;
+  }
+  window.location.assign(stripePaymentLink);
 });
+
+const signInButton = document.querySelector('#sign-in-button');
+const signUpButton = document.querySelector('#sign-up-button');
+const signOutButton = document.querySelector('#sign-out-button');
+const accountStatus = document.querySelector('#account-status');
+let clerkReady = false;
+
+const showClerkDemo = () => {
+  accountStatus.textContent = 'Accounts demo. Add your Clerk publishable key in script.js.';
+};
+
+const updateAccountUI = () => {
+  if (!clerkReady || !window.Clerk) {
+    return;
+  }
+  const isSignedIn = Boolean(window.Clerk.user);
+  signInButton.hidden = isSignedIn;
+  signUpButton.hidden = isSignedIn;
+  signOutButton.hidden = !isSignedIn;
+  accountStatus.textContent = isSignedIn ? 'Signed in with Clerk.' : 'Signed out.';
+};
+
+signInButton.addEventListener('click', () => {
+  if (!clerkReady) {
+    showClerkDemo();
+    return;
+  }
+  window.Clerk.openSignIn();
+});
+
+signUpButton.addEventListener('click', () => {
+  if (!clerkReady) {
+    showClerkDemo();
+    return;
+  }
+  window.Clerk.openSignUp();
+});
+
+const getClerkDomain = (publishableKey) => {
+  try {
+    const encodedDomain = publishableKey.split('_')[2];
+    return encodedDomain ? atob(encodedDomain).slice(0, -1) : null;
+  } catch {
+    return null;
+  }
+};
+
+const loadClerk = () => {
+  if (clerkPublishableKey.includes('YOUR_CLERK_PUBLISHABLE_KEY')) {
+    showClerkDemo();
+    return;
+  }
+  const clerkDomain = getClerkDomain(clerkPublishableKey);
+  if (!clerkDomain || !/^[a-z0-9.-]+\.[a-z]{2,}$/i.test(clerkDomain)) {
+    accountStatus.textContent = 'Clerk publishable key is invalid.';
+    return;
+  }
+  const script = document.createElement('script');
+  script.src = `https://${clerkDomain}/npm/@clerk/clerk-js@latest/dist/clerk.browser.js`;
+  script.async = true;
+  script.crossOrigin = 'anonymous';
+  script.setAttribute('data-clerk-publishable-key', clerkPublishableKey);
+  script.addEventListener('load', async () => {
+    try {
+      await window.Clerk.load();
+      clerkReady = true;
+      signInButton.disabled = false;
+      signUpButton.disabled = false;
+      updateAccountUI();
+      window.Clerk.addListener(updateAccountUI);
+    } catch {
+      accountStatus.textContent = 'Clerk could not be initialized.';
+    }
+  });
+  script.addEventListener('error', () => {
+    accountStatus.textContent = 'Clerk could not be loaded.';
+  });
+  document.head.append(script);
+};
+
+signInButton.disabled = true;
+signUpButton.disabled = true;
+signOutButton.addEventListener('click', async () => {
+  if (!clerkReady) {
+    return;
+  }
+  try {
+    await window.Clerk.signOut();
+  } catch {
+    accountStatus.textContent = 'Could not sign out.';
+  }
+});
+
+loadClerk();
 
 const inquiryForm = document.querySelector('.inquiry-form');
 const formStatus = document.querySelector('.form-status');
