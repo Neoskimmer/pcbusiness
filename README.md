@@ -39,6 +39,6 @@ Offer eligibility and terms are controlled by each provider.
 
 - Replace every bracketed placeholder with your own content.
 - Edit the neutral theme variables and the single accent color in `styles.css`.
-- The interface uses Inter, text-only product cards, a light/dark toggle, and no image assets or gradients.
+- The interface uses IBM Plex Sans for body text and IBM Plex Serif for headings, text-only product cards, a light/dark toggle, and no image assets or gradients.
 - The inquiry form uses placeholders instead of visible form labels.
 - Replace the Stripe Payment Link and Clerk publishable key placeholders before launch.

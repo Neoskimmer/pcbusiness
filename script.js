@@ -225,7 +225,18 @@ const getClerkDomain = (publishableKey) => {
   }
 };
 
-const loadClerk = () => {
+const loadScript = (src, attributes = {}) => new Promise((resolve, reject) => {
+  const script = document.createElement('script');
+  script.src = src;
+  script.async = true;
+  script.crossOrigin = 'anonymous';
+  Object.entries(attributes).forEach(([name, value]) => script.setAttribute(name, value));
+  script.addEventListener('load', resolve);
+  script.addEventListener('error', reject);
+  document.head.append(script);
+});
+
+const loadClerk = async () => {
   if (clerkPublishableKey.includes('YOUR_CLERK_PUBLISHABLE_KEY')) {
     showClerkDemo();
     return;
@@ -235,27 +246,20 @@ const loadClerk = () => {
     accountStatus.textContent = 'Clerk publishable key is invalid.';
     return;
   }
-  const script = document.createElement('script');
-  script.src = `https://${clerkDomain}/npm/@clerk/clerk-js@latest/dist/clerk.browser.js`;
-  script.async = true;
-  script.crossOrigin = 'anonymous';
-  script.setAttribute('data-clerk-publishable-key', clerkPublishableKey);
-  script.addEventListener('load', async () => {
-    try {
-      await window.Clerk.load();
-      clerkReady = true;
-      signInButton.disabled = false;
-      signUpButton.disabled = false;
-      updateAccountUI();
-      window.Clerk.addListener(updateAccountUI);
-    } catch {
-      accountStatus.textContent = 'Clerk could not be initialized.';
-    }
-  });
-  script.addEventListener('error', () => {
-    accountStatus.textContent = 'Clerk could not be loaded.';
-  });
-  document.head.append(script);
+  try {
+    await loadScript(`https://${clerkDomain}/npm/@clerk/ui@1/dist/ui.browser.js`);
+    await loadScript(`https://${clerkDomain}/npm/@clerk/clerk-js@6/dist/clerk.browser.js`, {
+      'data-clerk-publishable-key': clerkPublishableKey
+    });
+    await window.Clerk.load({ ui: { ClerkUI: window.__internal_ClerkUICtor } });
+    clerkReady = true;
+    signInButton.disabled = false;
+    signUpButton.disabled = false;
+    updateAccountUI();
+    window.Clerk.addListener(updateAccountUI);
+  } catch {
+    accountStatus.textContent = 'Clerk could not be initialized.';
+  }
 };
 
 signInButton.disabled = true;
