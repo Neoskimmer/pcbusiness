@@ -2,7 +2,7 @@ const root = document.documentElement;
 const themeToggle = document.querySelector('.theme-toggle');
 const themeKey = 'pcbusiness-theme';
 const stripePaymentLink = 'https://buy.stripe.com/YOUR_PAYMENT_LINK';
-const clerkPublishableKey = 'YOUR_CLERK_PUBLISHABLE_KEY';
+const clerkPublishableKey = 'pk_test_cHJpbWFyeS1kb2ctOTYwMy5jbGVyay5hY2NvdW50cy5kZXYk';
 
 const readTheme = () => {
   try {
