@@ -25,6 +25,7 @@
         <nav class="nav" aria-label="Primary navigation">
           <a href="#shop">Prebuilt PCs</a>
           <a href="#second-hand">Second-hand</a>
+          <a href="#custom-request">Custom requests</a>
           <a href="#services">Services</a>
           <a href="#contact">Support</a>
         </nav>
@@ -245,6 +246,26 @@
               <button class="button button-primary add-to-cart" type="button" data-product="[Used PC Model Three]" data-price="[Used Price]">Add to cart</button>
             </div>
           </article>
+        </div>
+      </section>
+
+      <section class="section shell" id="custom-request" aria-labelledby="custom-request-title">
+        <div class="contact-panel">
+          <div class="contact-copy">
+            <h2 id="custom-request-title">Custom PC requests</h2>
+            <p>[Custom Request Introduction]</p>
+            <p>[Custom Request Note]</p>
+          </div>
+          <form class="inquiry-form custom-request-form" id="custom-request-form" action="https://send.pageclip.co/YOUR_KEY/YOUR_FORM_NAME" method="post" aria-label="Custom PC request">
+            <input type="text" name="name" placeholder="Your name" aria-label="Your name" autocomplete="name" required>
+            <input type="email" name="email" placeholder="Email address" aria-label="Email address" autocomplete="email" required>
+            <input type="text" name="use-case" placeholder="[Use Case]" aria-label="Use case" required>
+            <input type="text" name="budget" placeholder="[Budget]" aria-label="Budget">
+            <textarea name="details" placeholder="[Request Details]" aria-label="Request details" rows="5" required></textarea>
+            <button class="button button-primary" type="submit">Send custom request</button>
+            <p class="form-note">Placeholder form. Connect Pageclip before launch.</p>
+            <p class="form-status" role="status" aria-live="polite"></p>
+          </form>
         </div>
       </section>
 

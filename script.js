@@ -277,14 +277,16 @@ signOutButton.addEventListener('click', async () => {
 
 loadClerk();
 
-const inquiryForm = document.querySelector('.inquiry-form');
-const formStatus = document.querySelector('.form-status');
+const inquiryForms = document.querySelectorAll('.inquiry-form');
 
-inquiryForm.addEventListener('submit', (event) => {
-  if (inquiryForm.action.includes('YOUR_KEY')) {
-    event.preventDefault();
-    formStatus.textContent = 'Demo only. Add your Pageclip endpoint in index.html.';
-  }
+inquiryForms.forEach((form) => {
+  const formStatus = form.querySelector('.form-status');
+  form.addEventListener('submit', (event) => {
+    if (form.action.includes('YOUR_KEY')) {
+      event.preventDefault();
+      formStatus.textContent = 'Demo only. Add your Pageclip endpoint in index.html.';
+    }
+  });
 });
 
 renderCart();
